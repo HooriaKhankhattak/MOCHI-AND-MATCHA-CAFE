@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-cream: #FFF8F0;
+  --color-milk: #FFFDF9;
+  --color-oat: #F5EBE0;
+  --color-matcha: #A8D5BA;
+  --color-matcha-deep: #5B9A73;
+  --color-strawberry: #FFB7B2;
+  --color-strawberry-deep: #D96862;
+  --color-caramel: #D4A373;
+  --color-caramel-deep: #A67346;
+  --color-espresso: #4A3B32;
+  --color-espresso-soft: #756054;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF8F0;
+    color: #4A3B32;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes steamFloat {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  70% {
+    transform: translateY(-22px) translateX(4px) scale(1.05);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-34px) translateX(-3px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes happyBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-14px) scale(1.04);
+  }
+  60% {
+    transform: translateY(-4px) scale(0.98);
+  }
+  80% {
+    transform: translateY(-9px) scale(1.02);
+  }
+}
+
+@keyframes confusedWobble {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+  40% {
+    transform: translateX(6px) rotate(3deg);
+  }
+  60% {
+    transform: translateX(-4px) rotate(-2deg);
+  }
+  80% {
+    transform: translateX(4px) rotate(2deg);
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    transform: translateY(8px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-36px) scale(1.03);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-steam-1 {
+  animation: steamFloat 2.6s ease-in-out infinite;
+}
+.animate-steam-2 {
+  animation: steamFloat 2.9s ease-in-out 0.9s infinite;
+}
+.animate-steam-3 {
+  animation: steamFloat 2.4s ease-in-out 1.6s infinite;
+}
+.animate-happy-bounce {
+  animation: happyBounce 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-confused-wobble {
+  animation: confusedWobble 0.45s ease-in-out;
+}
+.animate-float-feedback {
+  animation: floatUpFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-gentle-bob {
+  animation: gentleBob 2.8s ease-in-out infinite;
+}
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-happy-bounce,
+  .animate-confused-wobble,
+  .animate-float-feedback,
+  .animate-gentle-bob,
+  .animate-pop-in {
+    animation: none !important;
+  }
+}

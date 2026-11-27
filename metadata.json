@@ -1,0 +1,6 @@
+{
+  "name": "Mochi & Matcha Cafe",
+  "description": "A cozy pastel kawaii cafe drink-making game where you craft layered matcha lattes, boba teas, and espresso treats for adorable animal customers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
